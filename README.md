@@ -1,8 +1,11 @@
 # Mars Outpost: Last Shift
 
-**One-line tagline:** Step into a retro-futuristic Martian habitat, manage life support through dust storms and solar flares, and keep four astronauts alive until rescue on Sol 7.
+A Mars habitat simulation for the NASA Space Apps Challenge 2026.
 
-**Play it:** [Play on itch.io](https://yassir001.itch.io/mars-outpost-last-shift) *(WebGL link — `https://yassir001.itch.io/mars-outpost-last-shift`)*
+- Manage power, life support and crew morale
+- Explore the habitat and make resource-management decisions
+
+[Play on itch.io](https://yassir001.itch.io/mars-outpost-last-shift)
 
 ## Summary
 
@@ -59,7 +62,7 @@ All bindings below reflect the runtime scripts (`FirstPersonController.cs`, `Fir
 - **Unity Version:** `6000.5.5f1` (`ProjectSettings/ProjectVersion.txt`)
 - **Render Pipeline:** Universal Render Pipeline (`URP 17.5.0`) + New Input System (`com.unity.inputsystem`)
 - **Build Scene Order (`ProjectSettings/EditorBuildSettings.asset`):**
-  1. `Assets/Scenes/MainMenu.unity` *(starting scene — includes pre-menu language gate and main menu)*
+  1. `Assets/Scenes/MainMenu.unity` *(starting scene - includes pre-menu language gate and main menu)*
   2. `Assets/Scenes/Outpost.unity` *(main 3D outpost + terminal + Mars surface scene)*
   3. `Assets/Scenes/Terminal.unity` *(standalone terminal scene)*
 
@@ -77,24 +80,24 @@ The project includes an automated WebGL release pipeline in `Assets/Scripts/Edit
 
 ## Project Structure
 
-- `Assets/Scenes/` — `MainMenu.unity`, `Outpost.unity`, `Terminal.unity`
-- `Assets/Scripts/Sim/` — Pure C# simulation engine (`OutpostSimulation`, `SimConfig`, `EventSystem`, `Localization`, `ArabicShaper`, `BalanceRunner`)
-- `Assets/Scripts/Runtime/` — 3D room, suit, airlock, audio/VOX DSP, PSX rendering, UI theme, Desktop OS windows, and mission flow controllers
-- `Assets/Scripts/Editor/` — Scene/UI/suit/VOX/WebGL build and QA automation menu tools (`Outpost/*`)
-- `Assets/Tests/EditMode/` — NUnit EditMode automated tests
-- `Assets/Resources/` — `SourcesDatabase.asset`, `FactDatabase.asset`, `Facts/*.asset`, `GlossaryDatabase.asset`, `AnnouncerDatabase.asset`, `IntroSequenceData.asset`, `OutpostConfig.asset`
-- `Assets/Prefabs/` — Interior modules, props, suit rack, rover, rocks, Mars sphere
-- `Assets/Art/`, `Assets/Models/`, `Assets/Materials/`, `Assets/Shaders/`, `Assets/Audio/`, `Assets/Sounds/`, `Assets/Fonts/` — Visuals, PSX shaders, audio/VOX assets, and fonts
-- `Assets/Credits/` — `ASSET_SOURCES.md`
-- `docs/` — Player/teacher guide, science & sources, submission copy, itch.io page text, and demo video script
+- `Assets/Scenes/` - `MainMenu.unity`, `Outpost.unity`, `Terminal.unity`
+- `Assets/Scripts/Sim/` - Pure C# simulation engine (`OutpostSimulation`, `SimConfig`, `EventSystem`, `Localization`, `ArabicShaper`, `BalanceRunner`)
+- `Assets/Scripts/Runtime/` - 3D room, suit, airlock, audio/VOX DSP, PSX rendering, UI theme, Desktop OS windows, and mission flow controllers
+- `Assets/Scripts/Editor/` - Scene/UI/suit/VOX/WebGL build and QA automation menu tools (`Outpost/*`)
+- `Assets/Tests/EditMode/` - NUnit EditMode automated tests
+- `Assets/Resources/` - `SourcesDatabase.asset`, `FactDatabase.asset`, `Facts/*.asset`, `GlossaryDatabase.asset`, `AnnouncerDatabase.asset`, `IntroSequenceData.asset`, `OutpostConfig.asset`
+- `Assets/Prefabs/` - Interior modules, props, suit rack, rover, rocks, Mars sphere
+- `Assets/Art/`, `Assets/Models/`, `Assets/Materials/`, `Assets/Shaders/`, `Assets/Audio/`, `Assets/Sounds/`, `Assets/Fonts/` - Visuals, PSX shaders, audio/VOX assets, and fonts
+- `Assets/Credits/` - `ASSET_SOURCES.md`
+- `docs/` - Player/teacher guide, science & sources, submission copy, itch.io page text, and demo video script
 
 ## Testing & Simulation Verification
 
 - **EditMode Tests (`Assets/Tests/EditMode/`):** Open **Window > General > Test Runner > EditMode** in Unity Editor and click **Run All**:
-  - `OutpostSimTests.cs` — resource clamping, solar/dust/battery math, oxygen/water/food/heating penalties, fixed Sol 1–2 events and seeded determinism, AP/role bonuses, win/lose grading, `BalanceRunner` target win-rate check, `SessionSnapshot` parity, and single intro card validation.
-  - `FactAndSourceIntegrityTests.cs` — checks zero placeholder prefixes on facts/sources, all fact/source/announcer IDs resolve, 20 headless missions + announcer scheduler run without exceptions, Arabic translations/shaping integrity, no citation tags inside dialogue/POI lines, and look sensitivity clamping/persistence.
-  - `SuitAndEndSolTests.cs` — End-Sol day-count formatting (`Sols 1–7`), localization key checks, pressurized suit removal rules, and airlock outward suit checks.
-  - `VoxDspTests.cs` — offline announcer DSP preset output integrity, silence trimming, and idempotent baking.
+  - `OutpostSimTests.cs` - resource clamping, solar/dust/battery math, oxygen/water/food/heating penalties, fixed Sol 1–2 events and seeded determinism, AP/role bonuses, win/lose grading, `BalanceRunner` target win-rate check, `SessionSnapshot` parity, and single intro card validation.
+  - `FactAndSourceIntegrityTests.cs` - checks zero placeholder prefixes on facts/sources, all fact/source/announcer IDs resolve, 20 headless missions + announcer scheduler run without exceptions, Arabic translations/shaping integrity, no citation tags inside dialogue/POI lines, and look sensitivity clamping/persistence.
+  - `SuitAndEndSolTests.cs` - End-Sol day-count formatting (`Sols 1–7`), localization key checks, pressurized suit removal rules, and airlock outward suit checks.
+  - `VoxDspTests.cs` - offline announcer DSP preset output integrity, silence trimming, and idempotent baking.
 - **Headless Balance Runner (`Assets/Scripts/Sim/BalanceRunner.cs`):** `BalanceRunner.RunFullReport(missionCount: 1000)` runs `1000` seeded missions each for `Careless`, `Average`, and `Optimal` bot strategies in pure C# to verify survivability and mission balance.
 
 ## Credits & Science Sources
